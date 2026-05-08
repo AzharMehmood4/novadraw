@@ -51,7 +51,7 @@ function renderSidebar() {
   });
 }
 
-// ==================== RENDER TOPBAR (Improved) ====================
+// ==================== RENDER TOPBAR ====================
 function renderTopbar() {
   const topbar = document.getElementById('topbar');
   topbar.innerHTML = `

@@ -15,7 +15,6 @@ body {
   min-height: 70px;
 }
 
-/* ==================== ACTIVE TOOL STYLE ==================== */
 .tool-active {
   background-color: #2563eb !important;
   color: white !important;
@@ -23,8 +22,6 @@ body {
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.4) !important;
 }
 
-/* ==================== DO NOT TOUCH BELOW ==================== */
-/* Responsive Improvements */
 @media (max-width: 1024px) {
   #sidebar {
     width: 240px;
