@@ -1,0 +1,19 @@
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+#canvas {
+  border: 2px solid #374151;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+  background-color: #111827;
+}
+
+.tool-active {
+  background-color: #3b82f6 !important;
+  color: white;
+}
+
+.card {
+  transition: all 0.2s;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaDraw - Infinite Whiteboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-950 text-white overflow-hidden">
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <div id="sidebar" class="w-64 bg-gray-900 border-r border-gray-700 p-4 flex flex-col"></div>
+
+    <!-- Main Canvas Area -->
+    <div class="flex-1 flex flex-col">
+      <div id="topbar" class="bg-gray-900 border-b border-gray-700 p-4 flex items-center justify-between"></div>
+      
+      <div class="flex-1 flex items-center justify-center bg-gray-950 p-8 overflow-auto" id="canvasContainer">
+        <canvas id="canvas" width="1400" height="800"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/utils.js"></script>
+</body>
+</html>
