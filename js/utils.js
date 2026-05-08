@@ -55,33 +55,45 @@ function renderSidebar() {
 function renderTopbar() {
   const topbar = document.getElementById('topbar');
   topbar.innerHTML = `
-    <div class="flex items-center gap-6">
-      <input id="projectName" type="text" value="Untitled Project" 
-             class="bg-transparent text-xl font-semibold focus:outline-none border-b border-gray-600 focus:border-blue-500 px-2 py-1 w-80">
-    </div>
-    <div class="flex gap-3">
-      <button onclick="undo()" class="px-5 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg flex items-center gap-2">
-        <i class="fas fa-undo"></i> Undo
-      </button>
-      <button onclick="clearCanvas()" class="px-5 py-2 bg-red-600 hover:bg-red-700 rounded-lg flex items-center gap-2">
-        <i class="fas fa-trash"></i> Clear
-      </button>
-      <button onclick="exportCanvas()" class="px-5 py-2 bg-green-600 hover:bg-green-700 rounded-lg flex items-center gap-2">
-        <i class="fas fa-download"></i> Export PNG
-      </button>
-      <button onclick="saveProject()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2">
-        <i class="fas fa-save"></i> Save
-      </button>
-      <button onclick="exportAsJSON()" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg flex items-center gap-2">
-        <i class="fas fa-file-export"></i> Download JSON
-      </button>
-      <button onclick="loadFromFile()" class="px-5 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg flex items-center gap-2">
-        <i class="fas fa-upload"></i> Load JSON
-      </button>
+    <div class="flex items-center justify-between w-[1150px] px-4">
+
+      <!-- Project Name -->
+      <div>
+        <input id="projectName" type="text" value="Your Project" 
+               class="bg-transparent text-xl font-semibold focus:outline-none border-b border-gray-600 focus:border-blue-500 px-2 py-1 md:w-80">
+      </div>
+
+      <!-- All Buttons -->
+      <div class="flex items-center gap-2 md:gap-7">
+        
+        <button onclick="undo()" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg flex items-center gap-2 text-sm">
+          <i class="fas fa-undo"></i> <span class="hidden md:inline">Undo</span>
+        </button>
+
+        <button onclick="clearCanvas()" class="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg flex items-center gap-2 text-sm">
+          <i class="fas fa-trash"></i> <span class="hidden md:inline">Clear</span>
+        </button>
+
+        <button onclick="exportCanvas()" class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg flex items-center gap-2 text-sm">
+          <i class="fas fa-download"></i> <span class="hidden lg:inline">PNG</span>
+        </button>
+
+        <button onclick="saveProject()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 text-sm font-medium">
+          <i class="fas fa-save"></i> <span class="hidden md:inline">Save</span>
+        </button>
+
+        <button onclick="exportAsJSON()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg flex items-center gap-2 text-sm">
+          <i class="fas fa-file-export"></i> <span class="hidden lg:inline">JSON</span>
+        </button>
+
+        <button onclick="loadFromFile()" class="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg flex items-center gap-2 text-sm">
+          <i class="fas fa-upload"></i> <span class="hidden lg:inline">Load</span>
+        </button>
+
+      </div>
     </div>
   `;
 }
-
 // ==================== CANVAS FUNCTIONS ====================
 function clearCanvas() {
   if (confirm('Clear the entire canvas?')) {
@@ -110,7 +122,7 @@ function undo() {
 // ==================== SAVE & LOAD FUNCTIONS ====================
 function saveProject() {
   const canvas = getCanvas();
-  const projectName = document.getElementById('projectName').value.trim() || "Untitled Project";
+  const projectName = document.getElementById('projectName').value.trim() || "your Project";
   
   const projectData = {
     name: projectName,
@@ -119,7 +131,7 @@ function saveProject() {
   };
 
   localStorage.setItem('novadraw_current_project', JSON.stringify(projectData));
-  alert(`✅ Project "${projectName}" saved successfully!`);
+  alert(` Project "${projectName}" saved successfully!`);
 }
 
 function exportAsJSON() {
@@ -159,12 +171,12 @@ function loadFromFile() {
         if (projectData.canvas) {
           canvas.loadFromJSON(projectData.canvas, () => {
             canvas.renderAll();
-            document.getElementById('projectName').value = projectData.name || "Untitled Project";
-            alert(`✅ Project "${projectData.name || 'Loaded'}" loaded successfully!`);
+            document.getElementById('projectName').value = projectData.name || "Project Name";
+            alert(` Project "${projectData.name || 'Loaded'}" loaded successfully!`);
           });
         }
       } catch (err) {
-        alert("❌ Invalid or corrupted file");
+        alert(" Invalid or corrupted file");
       }
     };
     reader.readAsText(file);
@@ -181,7 +193,7 @@ function loadLastProject() {
       if (projectData.canvas) {
         canvas.loadFromJSON(projectData.canvas, canvas.renderAll.bind(canvas));
         const nameInput = document.getElementById('projectName');
-        if (nameInput) nameInput.value = projectData.name || "Untitled Project";
+        if (nameInput) nameInput.value = projectData.name || "Project Name";
       }
     } catch (e) {
       console.log("No previous project found");
